@@ -5,9 +5,10 @@
 | 文档 | 用途 |
 | --- | --- |
 | [项目总纲](docs/项目总纲.md) | 研究问题、演示样例、阶段验收、实验方案、报告提纲与提交清单 |
-| [五人分工](选题五-五人分工.md) | 五位成员的姓名、职责、Issue、分支、评审人、交接步骤与 10 分钟汇报安排 |
+| [五人分工](docs/选题五-五人分工.md) | 五位成员的姓名、职责、Issue、分支、评审人、交接步骤与 10 分钟汇报安排 |
+| [项目架构](docs/项目架构.md) | 模块调用关系、文件放置位置、本地与公开材料的边界 |
 | [公共接口](docs/interface.md) | 方法语义、区间边界、异常类型和联调样例 |
-| [课程原文](数据结构扩展专题2026-详细要求09.pdf) | 第 1 页为通用要求，第 7–8 页为选题五要求 |
+| [课程原文](docs/course/数据结构扩展专题2026-详细要求09.pdf) | 第 1 页为通用要求，第 7–8 页为选题五要求 |
 
 ## 技术栈
 
@@ -20,23 +21,19 @@
 
 ```text
 .
-├── src/
-│   ├── segment_tree/        # 线段树与参考实现
-│   │   ├── api.py           # 公共抽象接口 StatTree
-│   │   ├── basic.py         # A · 基础线段树 BasicSegmentTree
-│   │   ├── lazy.py          # B · 惰性传播线段树 LazySegmentTree
-│   │   └── oracle.py        # D · 朴素数组 NaiveTree
-│   └── monitor.py           # C · 传感器监控系统（由 C 创建）
-├── tests/                   # pytest 测试
-│   └── test_sample.py       # 公共联调样例
-├── scripts/                 # 数据生成、对拍、性能实验脚本
-├── results/                 # 实验原始数据（CSV）与图表（PNG）
-├── docs/                    # 接口说明与报告材料
-│   ├── 项目总纲.md
-│   └── interface.md
-├── requirements-dev.txt
-└── pyproject.toml           # pytest 配置（pythonpath = src）
+├── .github/             # PR 模板
+├── docs/                # 项目总纲、架构、分工与接口
+│   └── course/          # 课程要求 PDF
+├── src/segment_tree/    # 统计接口、基础树、惰性树和参考实现
+├── tests/               # 联调样例及后续正确性测试
+├── scripts/             # 数据生成、回放和绘图脚本
+├── results/             # 可复现的实验记录
+├── pyproject.toml       # pytest 配置
+├── requirements-dev.txt # 测试与绘图依赖
+└── README.md
 ```
+
+[脚本说明](scripts/README.md)和[实验记录规范](results/README.md)分别说明如何组织输入和输出。组长本机另有 `本地资料/`，用于报送表、模板、草稿、定稿和备份，不随仓库同步。
 
 ## 环境准备
 
@@ -44,7 +41,7 @@
 python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # Git Bash / macOS / Linux: source .venv/bin/activate
-pip install -r requirements-dev.txt
+python -m pip install -r requirements-dev.txt
 ```
 
 ## 运行测试
@@ -52,13 +49,13 @@ pip install -r requirements-dev.txt
 在仓库根目录执行：
 
 ```bash
-pytest
+python -m pytest
 ```
 
 只跑联调样例：
 
 ```bash
-pytest tests/test_sample.py
+python -m pytest tests/test_sample.py
 ```
 
 ## 当前进度
@@ -77,7 +74,7 @@ pytest tests/test_sample.py
 
 ## 协作流程
 
-1. 按[五人分工](选题五-五人分工.md)认领 Issue，从最新 `main` 建立对应分支。D 优先提供数组版，供 C、E 联调。
+1. 按[五人分工](docs/选题五-五人分工.md)认领 Issue，从最新 `main` 建立对应分支。D 优先提供数组版，供 C、E 联调。
 2. 提交前查看 `git status`，只加入与任务相关的文件。含学号的名单表、联系方式、密钥和本机临时文件留在本地。
 3. 推送分支后按 [PR 模板](.github/pull_request_template.md)填写运行命令和测试结果，邀请对应评审人复核。合并后同步最新 `main`。
 
