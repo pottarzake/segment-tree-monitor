@@ -26,7 +26,7 @@
 ├── .github/             # PR 模板
 ├── docs/                # 项目总纲、架构、分工与接口
 │   └── course/          # 课程要求 PDF
-├── src/segment_tree/    # 统计接口、基础树、惰性树和参考实现
+├── src/segment_tree/    # 统计接口、基础树、二维树、惰性树和参考实现
 ├── tests/               # 联调样例及后续正确性测试
 ├── scripts/             # 数据生成、回放和绘图脚本
 ├── results/             # 可复现的实验记录
@@ -60,25 +60,36 @@ python -m pytest
 python -m pytest tests/test_sample.py
 ```
 
+## 现在可以接入的模块
+
+在仓库根目录运行以下命令，检查基础树、二维建树和一维公共样例中的基础树用例。
+
+```bash
+python -m pytest -q -k "basic or grid"
+```
+
+- **B** 在 [grid.py](src/segment_tree/grid.py) 完成 `SegmentTree2D.query`，可直接读取已建好的行列节点。节点编号和手算样例见[接口说明](docs/interface.md)。
+- **C、D、E** 可直接用 [BasicSegmentTree](src/segment_tree/basic.py) 进行监控联调、正确性核对和实验试跑。按 `build → add/set → query` 调用，区间从 0 开始并包含两端。正式对比时，各实现须回放相同的操作。
+
 ## 当前进度
 
 | 内容 | 负责人 | 状态 |
 | --- | --- | --- |
 | 仓库骨架、公共接口、联调样例 | A 王宇东 | 已完成 |
-| `BasicSegmentTree` | A 王宇东 | 待实现 |
+| `BasicSegmentTree` | A 王宇东 | 已实现并通过基础树测试 |
 | `LazySegmentTree` | B 陈思行 | 待实现 |
 | `NaiveTree`（朴素数组）与随机对拍、CI | D 吴宸安 | 待实现 |
 | 传感器监控系统 | C 张峻赫 | 待实现 |
 | 性能实验脚本 | E 李朋真 | 待实现 |
-| 选做 3.1 · 二维线段树 | 王宇东建树、陈思行查询、张峻赫供网格 | 与必做同步开发，待实现 |
+| 选做 3.1 · 二维线段树 | 王宇东建树、陈思行查询、张峻赫供网格 | 建树与边界检查已完成，矩形查询和正式网格待接入 |
 | 选做 3.2 · 树状数组与线段树对比 | 吴宸安实现并核验、李朋真做对比实验 | 与必做同步开发，待实现 |
 | 选做 3.3 · 监控规模增长实验 | 张峻赫供数据、李朋真测量、吴宸安复核 | 与必做同步设计，待实测 |
 
-当前三个实现类的方法都抛 `NotImplementedError`，`pytest tests/test_sample.py` 失败属于预期，实现完成后应全部通过。
+全量测试仍包含 `LazySegmentTree` 和 `NaiveTree` 的公共样例。这两个类当前会抛 `NotImplementedError`，各有两个用例待实现后通过。
 
 ## 协作流程
 
-1. 按[五人分工](docs/选题五-五人分工.md)认领 Issue，从最新 `main` 建立对应分支。D 优先提供数组版，供 C、E 联调。
+1. 按[五人分工](docs/选题五-五人分工.md)认领 Issue，从最新 `main` 建立对应分支。C、E 可先用基础树联调，再用 D 的数组版核对结果。
 2. 提交前查看 `git status`，只加入与任务相关的文件。含学号的名单表、联系方式、密钥和本机临时文件留在本地。
 3. 推送分支后按 [PR 模板](.github/pull_request_template.md)填写运行命令和测试结果，邀请对应评审人复核。合并后同步最新 `main`。
 
