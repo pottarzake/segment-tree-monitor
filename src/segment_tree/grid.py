@@ -8,6 +8,24 @@ from ._stats import EMPTY, leaf, merge_stats
 from .api import Number, Stats
 
 
+def _cover(base: int, left: int, right: int) -> list[int]:
+    """将闭区间分解为互不重叠的树节点，行、列共用。"""
+    left += base
+    right += base
+    nodes = []
+    while left <= right:
+        # 边界节点的兄弟在区间外时，单独取出该节点，其余成对上移。
+        if left % 2 == 1:
+            nodes.append(left)
+            left += 1
+        if right % 2 == 0:
+            nodes.append(right)
+            right -= 1
+        left //= 2
+        right //= 2
+    return nodes
+
+
 class SegmentTree2D:
     """nodes[i][j] 统计行节点 i 和列节点 j 所覆盖的矩形。"""
 
@@ -48,4 +66,10 @@ class SegmentTree2D:
             raise ValueError("矩形起点不能超过终点")
         if r1 < 0 or c1 < 0 or r2 >= self.rows or c2 >= self.cols:
             raise IndexError("矩形超出网格范围")
-        raise NotImplementedError("待 B 实现矩形查询，节点约定见 docs/interface.md")
+        row_nodes = _cover(self.row_base, r1, r2)
+        col_nodes = _cover(self.col_base, c1, c2)
+        result = EMPTY
+        for i in row_nodes:
+            for j in col_nodes:
+                result = merge_stats(result, self.nodes[i][j])
+        return result
